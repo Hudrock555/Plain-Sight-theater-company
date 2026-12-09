@@ -628,3 +628,27 @@ main { animation: crt .55s ease-out both; transform-origin: 50% 30%; }
   .pm-list li .vis { grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 900px) { .nav .btn { border-bottom: 0; } .nav a.internal[aria-current="page"] { color: var(--stamp); } }
+
+/* tables on light sections (partnership agreement) */
+.on-light table { background: #fffdf7; }
+.on-light th { background: #efe6d6; color: #5d564c; border-bottom-color: #d9cfbf; }
+.on-light td { border-bottom-color: #e4dccd; color: var(--ink); }
+table.deal td { width: 50%; }
+.card a { color: var(--ember-2); }
+
+/* menu fit: keep one line on laptops, switch to the menu button below 1120px */
+.nav a { white-space: nowrap; }
+@media (max-width: 1400px) { .nav a { font-size: 18px; padding: 8px 7px; } .nav .btn { font-size: 14.5px; padding: 3px 14px 0; margin-left: 6px; } .nav a.internal { margin-left: 4px; } }
+@media (max-width: 1120px) {
+  .menu-btn { display: block; }
+  .nav {
+    position: fixed; inset: 72px 0 auto 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--ink); border-bottom: 1px solid var(--line); padding: 10px var(--pad) 24px;
+    transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s;
+    max-height: calc(100svh - 72px); overflow-y: auto;
+  }
+  .menu-open .nav { opacity: 1; transform: none; visibility: visible; }
+  .nav a { font-size: 21px; padding: 16px 4px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav a.internal { margin: 10px 0 0; justify-content: space-between; border: 1px dashed rgba(255,180,58,.5); padding: 14px 10px; }
+  .nav .btn { margin: 18px 0 0; border-bottom: 0; font-size: 16px; }
+}
